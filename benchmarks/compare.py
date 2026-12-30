@@ -132,7 +132,7 @@ def per_picture(images, calls, **settings):
 
 
 def rates_cpu(small, large, threads):
-    """The panoramas themselves with one size and 800 points at 1024 x 512, and with five sizes and 3,000 points at 1600 x 800."""
+    """The panoramas with one size and 800 points at 1024 x 512, and with five sizes and 3,000 points at 1600 x 800."""
     cases = dict(one_size=(small, dict(budget=800)), five_sizes=(large, dict(budget=3000, sizes="five")))
     out = {}
     for case, (images, settings) in cases.items():
