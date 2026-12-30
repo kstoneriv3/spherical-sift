@@ -1,0 +1,8 @@
+venice_sunset https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/venice_sunset.jpg 1fde00d96f688a4a10cf76781d7e8f51295819d7ef242a74d85f029ddd9346be
+kiara_1_dawn https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kiara_1_dawn.jpg 57b73d1e8e36c2d1e41cc2a0f8e790d57c8ce391fdd808601b160e2c53160226
+studio_small_08 https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/studio_small_08.jpg 4491590475d0407c848b3cec188d64b387cd6cbf084512bb5599b5a918d5890b
+potsdamer_platz https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/potsdamer_platz.jpg 189be5125cf04c39b8f215562f1626fce31ae2018f369679bf0ce86c7728d918
+photo_studio_01 https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/photo_studio_01.jpg 64ffd7b36829f429556fac1c4e1886bd173529de87d9cecd1e2a6258b076749f
+shanghai_bund https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/shanghai_bund.jpg 8976e91394c6594b76f0cac3f7e0b667ff50dd6b035b5b9ada7e1da84478f589
+rosendal_park_sunset https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/rosendal_park_sunset.jpg 69a0e71f8478ff2a7375bf13eaec7dd52593ba9d7bb57d97879615500627cb9d
+modern_buildings_2 https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/modern_buildings_2.jpg e025caabb1e925541f9095325e9e091c9dac9bb240393e1d8a2092ac1479e231

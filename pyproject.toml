@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spherical-sift"
+version = "0.1.0"
+description = "Fixed angular scale RootSIFT for equirectangular panoramas"
+authors = [{name = "Kei Ishikawa"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "opencv-python-headless>=4.8"]
+
+[project.scripts]
+spherical-sift = "spherical_sift.__main__:main"
+
+[project.optional-dependencies]
+cuda = ["torch>=2.2"]
+reference = ["ducc0>=0.34"]  # GPL, only for device="python"
+sfm = ["pycolmap==4.2.1"]
+
+[tool.setuptools.package-data]
+spherical_sift = ["cuda.cu", "native.cpp"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]
