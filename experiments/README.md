@@ -24,7 +24,7 @@ sifts/get.sh         # downloads SIFTS 1.1, the program of Cruz-Mota et al., and
 
 Set the variable `OCTAVE` if the command is not called `octave`. `layouts` does not need Octave.
 
-@TIMES@
+With one process per scene on a desktop computer, one scene took about 1 minute for `ablation`, 5 to 10 minutes for `comparison` and 10 to 12 minutes for `layouts`. No GPU is used.
 
 ## Files
 
