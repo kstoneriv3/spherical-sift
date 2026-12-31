@@ -22,6 +22,8 @@ python scenes.py     # downloads 35 panoramas from Poly Haven (CC0)
 sifts/get.sh         # downloads SIFTS 1.1, the program of Cruz-Mota et al., and applies our changes
 ~~~
 
+The numbers in the paper come from OpenCV 4.10. OpenCV 5 interpolates slightly differently, and in our check of one scene per experiment the scores changed by at most 1.3 percentage points. To repeat them exactly, run `python -m pip install opencv-python-headless==4.10.0.84`.
+
 Set the variable `OCTAVE` if the command is not called `octave`. `layouts` does not need Octave.
 
 With one process per scene on a desktop computer, one scene took about 1 minute for `ablation`, 5 to 10 minutes for `comparison` and 10 to 12 minutes for `layouts`. No GPU is used.
