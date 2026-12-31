@@ -10,7 +10,7 @@ Near a pole, one pixel covers less east–west distance. A square window in the 
 
 A window near the equator can stretch across the top of a panorama when the camera rolls. The lines show which features each extractor still matches near a pole. The counts include every eligible feature, even if the matcher found no partner.
 
-<img src="docs/matching.png" width="480" alt="Three stacked views of the same panorama pair with correct polar matches for planar SIFT (0/42), the SIFTS 1.1 port (2/15) and fixed spherical SIFT (34/34).">
+<img src="docs/matching.png" width="480" alt="Three stacked views of the same panorama pair with correct polar matches for ordinary SIFT (0/42), the method of Cruz-Mota et al. (2/15) and our spherical SIFT (34/34).">
 
 [Modern Buildings 2](https://polyhaven.com/a/modern_buildings_2) from Poly Haven (CC0), rolled 60°. Each extractor selects its own features. This example illustrates a visible difference. The dashed lines mark 75° latitude in each hemisphere. Up to 12 correct matches are drawn per panel.
 
@@ -44,7 +44,7 @@ python examples/roll.py docs/buildings.png
 The example rolls the same panorama by 30°, 60° and 90°. It knows the destination of every keypoint, including ones the target detector missed. The reference run gives
 
 ~~~text
-Planar     all 768/2400   near poles 0/104
+Ordinary   all 768/2400   near poles 0/104
 Spherical  all 2270/2400   near poles 79/84
 ~~~
 
@@ -73,6 +73,19 @@ From the command line, with the same defaults:
 ~~~bash
 spherical-sift docs/buildings.png features.npz            # add --device cuda, --mask or --sizes
 ~~~
+
+## All scales, as in the paper
+
+`extract` finds keypoints of one size, or of a few given sizes. The paper *Revisiting spherical SIFT* compares ordinary SIFT with a version that searches all scales of standard SIFT. That version is written in Python only and needs the extra `reference`. It takes several seconds per picture:
+
+~~~python
+from spherical_sift import extract_multiscale
+
+features = extract_multiscale(image, budget=800)
+print(features.xy.shape, features.sizes.min(), features.sizes.max())
+~~~
+
+The folder [experiments](experiments/README.md) contains the code of the paper's experiments.
 
 ## Speed on the CPU
 
@@ -117,7 +130,7 @@ The first call takes 4 to 8 seconds more to build its tables, plus the time to c
 
 ## Where it helped
 
-On [eight public panoramas](docs/panoramas.txt), across the same three rolls, the reference implementation recovered **699 of 728** source features whose true destinations lay within 15° of a pole. The C++ and the GPU version also recover 699 of 728. OpenCV planar RootSIFT recovered **2 of 697**. SIFT on six rotated copies of the panorama recovered **423 of 691**; its code is not part of this repository. The detectors choose different points. Each image has at most 800. A correct match must pass mutual nearest neighbors, a ratio below 0.8 in both directions and angular error below 0.5°. Pass the eight original JPEGs to the roll example to repeat the planar and spherical comparison.
+On [eight public panoramas](docs/panoramas.txt), across the same three rolls, the reference implementation recovered **699 of 728** source features whose true destinations lay within 15° of a pole. The C++ and the GPU version also recover 699 of 728. Ordinary SIFT (OpenCV, with RootSIFT descriptors) recovered **2 of 697**. SIFT on six rotated copies of the panorama recovered **423 of 691**; the paper's own comparison with this method is in [experiments](experiments/README.md). The detectors choose different points. Each image has at most 800. A correct match must pass mutual nearest neighbors, a ratio below 0.8 in both directions and angular error below 0.5°. Pass the eight original JPEGs to the roll example to repeat the comparison of ordinary and spherical SIFT.
 
 ## What happened in structure from motion?
 
@@ -142,7 +155,7 @@ Use one directory of equally sized 2:1 images and a new output directory per run
 
 ## Develop and cite
 
-The reference algorithm lives in [core.py](src/spherical_sift/core.py), the fast CPU version in [native.cpp](src/spherical_sift/native.cpp), a single file without dependencies, and the GPU version in [cuda.py](src/spherical_sift/cuda.py) and [cuda.cu](src/spherical_sift/cuda.cu). Install with `-e '.[reference]'` and run `python -m unittest discover -s tests`. Tests that need a missing compiler, GPU or package are skipped. The [CUDA notes](docs/cuda.md) say how the GPU numbers were measured.
+The reference algorithm lives in [core.py](src/spherical_sift/core.py), the version for all scales in [multiscale.py](src/spherical_sift/multiscale.py), the fast CPU version in [native.cpp](src/spherical_sift/native.cpp), a single file without dependencies, and the GPU version in [cuda.py](src/spherical_sift/cuda.py) and [cuda.cu](src/spherical_sift/cuda.cu). Install with `-e '.[reference]'` and run `python -m unittest discover -s tests`. Tests that need a missing compiler, GPU or package are skipped. The [CUDA notes](docs/cuda.md) say how the GPU numbers were measured.
 
 The method builds on SIFT by [Lowe (2004)](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf), on SIFT on the sphere by [Cruz-Mota et al. (2012)](https://doi.org/10.1007/s11263-011-0505-4) and on RootSIFT by [Arandjelović and Zisserman (2012)](https://www.robots.ox.ac.uk/~vgg/publications/2012/Arandjelovic12/arandjelovic12.pdf). See [Taira et al. (2015)](https://doi.org/10.2197/ipsjtcva.7.84) on rotated panoramas.
 
@@ -150,6 +163,6 @@ Please cite this repository: Kei Ishikawa, *Spherical RootSIFT*, 2026, https://g
 
 [How to repeat the numbers](docs/numbers.md) says which results on this page this code gives and which came from research code.
 
-The code is under the [MIT license](LICENSE), and a normal install brings no GPL package. (The OpenCV package that pip installs contains some LGPL libraries.) The optional extra `reference` installs DUCC, which is under the GNU GPL version 2 or later.
+The code is under the [MIT license](LICENSE), and a normal install brings no GPL package. (The OpenCV package that pip installs contains some LGPL libraries.) The optional extras `reference` and `experiments` install DUCC, which is under the GNU GPL version 2 or later. The patch in `experiments/sifts` changes a GPL program and is under the GNU GPL version 3 or later.
 
 The example and illustration use [Modern Buildings 2](https://polyhaven.com/a/modern_buildings_2) from Poly Haven (CC0). The other panoramas in [panoramas.txt](docs/panoramas.txt) are also from Poly Haven (CC0). [streets.csv](docs/streets.csv) lists public street pictures by address, with their positions. They come from [IGN Panoramax](https://panoramax.ign.fr) under the [Etalab open license 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), contributed by Immergis, Nassigny, Ecartip, Grand Lyon and Geovelo.

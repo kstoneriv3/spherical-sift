@@ -72,7 +72,7 @@ def run(paths, device="cpu"):
             for angle in [30, 60, 90]:
                 R = rotation(angle)
                 total[i] += evaluate(a, method(warp(im, R)), R, 1024)
-    for name, (good, n, pg, pn) in zip(["Planar", "Spherical"], total):
+    for name, (good, n, pg, pn) in zip(["Ordinary", "Spherical"], total):
         print(f"{name:10} all {good}/{n}   near poles {pg}/{pn}")
 
 

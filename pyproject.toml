@@ -19,6 +19,7 @@ spherical-sift = "spherical_sift.__main__:main"
 [project.optional-dependencies]
 cuda = ["torch>=2.2"]
 reference = ["ducc0>=0.34"]  # GPL, only for device="python"
+experiments = ["ducc0>=0.34", "matplotlib>=3.7"]
 sfm = ["pycolmap==4.2.1"]
 
 [tool.setuptools.package-data]

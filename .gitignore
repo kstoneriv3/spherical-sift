@@ -5,3 +5,4 @@ build/
 dist/
 *.so
 .ruff_cache/
+experiments/data/
