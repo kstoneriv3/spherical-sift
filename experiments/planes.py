@@ -128,7 +128,7 @@ class Copies:
     def __init__(self, count, offset=False, wrap=0):
         self.offset, self.wrap = offset / 2, wrap
         angles = (np.arange(count) + self.offset) * 180 / count
-        self.rotations = Rotation.from_euler("z", angles, degrees=True).as_matrix()
+        self.rotations = Rotation.from_euler("z", angles[:, None], degrees=True).as_matrix()
         self.stretch = 90 / count  # largest distance in degrees of a used point from a middle row
 
     def map(self, view):
